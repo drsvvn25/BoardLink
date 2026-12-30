@@ -7,10 +7,10 @@ import {
 
 /* ── Fade/slide helpers ───────────────────────────── */
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 12 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
-  transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.3, delay, ease: 'easeOut' },
 });
 
 /* ── Data ─────────────────────────────────────────── */
@@ -65,8 +65,8 @@ const whyPoints = [
 
 /* ── Status badge helper ──────────────────────────── */
 function StatusBadge({ status }) {
-  if (status === 'available') return <span className="badge badge-green">● Available</span>;
-  if (status === 'reserved')  return <span className="badge badge-orange">● Reserved</span>;
+  if (status === 'available') return <span className="badge badge-green"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />Available</span>;
+  if (status === 'reserved')  return <span className="badge badge-orange"><span className="w-1.5 h-1.5 rounded-full bg-amber-500" />Reserved</span>;
   return <span className="badge badge-gray">Maintenance</span>;
 }
 
@@ -76,50 +76,42 @@ export default function Home() {
     <div className="overflow-x-hidden">
 
       {/* ── 1. HERO ─────────────────────────────────── */}
-      <section className="relative bg-navy-700 bg-dot-navy text-white overflow-hidden">
-        {/* Decorative glow */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary-600/10 rounded-full blur-3xl" />
-        </div>
-
-        <div className="container-page relative py-24 md:py-32">
+      <section className="bg-white border-b border-surface-200">
+        <div className="container-page py-16 sm:py-24">
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-8"
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="inline-flex items-center gap-2 border border-surface-200 bg-surface-50 rounded-lg px-3 py-1.5 mb-8"
           >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-            </span>
-            <span className="text-xs font-medium text-white/80">Platform Live · US-West &amp; EU-Central</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 inline-block" />
+            <span className="text-xs font-medium text-surface-500">Platform Live · US-West &amp; EU-Central</span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold leading-[1.1] tracking-tight mb-6 max-w-3xl"
+            transition={{ duration: 0.3, delay: 0.06, ease: 'easeOut' }}
+            className="text-4xl sm:text-5xl font-semibold leading-[1.1] tracking-tight text-surface-900 mb-6 max-w-3xl"
           >
             Your Hardware.<br />
-            <span className="text-cyan-500">Anywhere.</span> Anytime.
+            Anywhere. Anytime.
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-white/70 text-lg max-w-2xl mb-10 leading-relaxed"
+            transition={{ duration: 0.3, delay: 0.12, ease: 'easeOut' }}
+            className="text-base leading-relaxed text-surface-600 max-w-2xl mb-10"
           >
             Access real microcontroller development boards remotely. Build, test, and experiment
             with physical hardware directly from your browser — no setup, no shipping, no waiting.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.3, delay: 0.18, ease: 'easeOut' }}
             className="flex flex-col sm:flex-row gap-3 mb-16"
           >
             <Link to="/boards" className="btn-primary px-7 py-3 text-base">
@@ -128,39 +120,39 @@ export default function Home() {
             </Link>
             <Link
               to="/register"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl border border-white/40 text-white font-semibold text-base hover:bg-white/10 transition-all duration-200 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg border border-surface-300 bg-white text-surface-700 font-medium text-base hover:bg-surface-100 hover:border-surface-300 transition duration-150"
             >
               Get Started Free
             </Link>
           </motion.div>
 
-          {/* Dashboard preview card */}
+          {/* Workspace preview card */}
           <motion.div
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="max-w-lg bg-white/5 border border-white/15 rounded-2xl overflow-hidden"
+            transition={{ duration: 0.3, delay: 0.24, ease: 'easeOut' }}
+            className="max-w-lg bg-navy-900 border border-surface-200 rounded-xl overflow-hidden shadow-card"
           >
             {/* Terminal header */}
-            <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/10 bg-black/20">
+            <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/10 bg-navy-800">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70" />
               <span className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
               <span className="ml-3 text-xs text-white/40 font-mono">serial-monitor · /dev/ttyUSB0 · 115200 baud</span>
             </div>
             {/* Terminal body */}
-            <div className="font-mono text-xs p-4 space-y-1 bg-navy-900/60">
+            <div className="font-mono text-xs p-4 space-y-1">
               <p className="text-green-400">I (342) boot: ESP-IDF v5.1.2</p>
               <p className="text-green-400">I (350) boot: chip revision: v0.1</p>
-              <p className="text-cyan-400">I (358) esp_image: segment 0: paddr=00010020</p>
+              <p className="text-white/50">I (358) esp_image: segment 0: paddr=00010020</p>
               <p className="text-green-400">I (402) app_start: Starting scheduler on PRO CPU</p>
-              <p className="text-white/60">I (412) wifi: wifi driver task: 3fca1f88</p>
+              <p className="text-white/45">I (412) wifi: wifi driver task: 3fca1f88</p>
               <p className="text-green-400">I (420) example: Connected to AP — SSID: BoardLink-Lab</p>
-              <p className="text-cyan-400 animate-pulse">I (428) example: Socket listening on port 3333 ▌</p>
+              <p className="text-white/55">I (428) example: Socket listening on port 3333 ▌</p>
             </div>
             {/* Board chip indicator */}
-            <div className="flex items-center gap-2.5 px-4 py-3 border-t border-white/10 bg-black/20">
-              <ChipIcon className="w-4 h-4 text-cyan-400" />
+            <div className="flex items-center gap-2.5 px-4 py-3 border-t border-white/10 bg-navy-800">
+              <ChipIcon className="w-4 h-4 text-white/50" />
               <span className="text-xs font-mono text-white/70">ESP32-S3-DevKitC-1</span>
               <span className="text-white/30 text-xs">·</span>
               <span className="flex items-center gap-1 text-xs text-emerald-400 font-medium">
@@ -183,9 +175,9 @@ export default function Home() {
               { value: '1,480+', label: 'Active Developers'  },
               { value: '99.9%',  label: 'Uptime SLA'         },
             ].map((s, i) => (
-              <motion.div key={s.label} {...fadeUp(i * 0.08)}>
-                <div className="text-3xl md:text-4xl font-extrabold text-navy-700 tracking-tight">{s.value}</div>
-                <div className="text-sm text-surface-500 mt-1 font-medium">{s.label}</div>
+              <motion.div key={s.label} {...fadeUp(i * 0.05)}>
+                <div className="text-3xl md:text-4xl font-semibold text-navy-700 tracking-tight">{s.value}</div>
+                <div className="text-[13px] text-surface-500 mt-1 font-medium">{s.label}</div>
               </motion.div>
             ))}
           </div>
@@ -193,22 +185,22 @@ export default function Home() {
       </section>
 
       {/* ── 3. HOW IT WORKS ─────────────────────────── */}
-      <section className="bg-surface-50 py-20">
+      <section className="bg-surface-50 py-16 sm:py-24">
         <div className="container-page">
           <motion.div {...fadeUp()} className="text-center mb-14">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-widest">Process</span>
-            <h2 className="text-3xl font-bold text-surface-900 mt-2">How BoardLink Works</h2>
-            <p className="text-surface-500 mt-3 max-w-xl mx-auto">
+            <span className="eyebrow">Process</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-surface-900 tracking-tight mt-3">How BoardLink Works</h2>
+            <p className="text-[15px] leading-relaxed text-surface-600 mt-3 max-w-xl mx-auto">
               From sign-up to live hardware access in six straightforward steps.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {steps.map((s, i) => (
-              <motion.div key={s.n} {...fadeUp(i * 0.07)} className="card">
-                <div className="w-9 h-9 rounded-full bg-navy-700 text-white flex items-center justify-center font-bold text-sm mb-4">
+              <motion.div key={s.n} {...fadeUp(i * 0.05)} className="card">
+                <div className="w-8 h-8 rounded-lg bg-navy-700 text-white flex items-center justify-center font-semibold text-[13px] mb-4">
                   {s.n}
                 </div>
-                <h3 className="font-semibold text-surface-900 mb-1.5">{s.title}</h3>
+                <h3 className="font-semibold text-surface-900 text-[15px] mb-1.5">{s.title}</h3>
                 <p className="text-sm text-surface-500 leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
@@ -217,12 +209,12 @@ export default function Home() {
       </section>
 
       {/* ── 4. FEATURED BOARDS ──────────────────────── */}
-      <section className="bg-white py-20">
+      <section className="bg-white py-16 sm:py-24">
         <div className="container-page">
           <motion.div {...fadeUp()} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-semibold text-primary-600 uppercase tracking-widest">Hardware</span>
-              <h2 className="text-3xl font-bold text-surface-900 mt-2">Featured Development Boards</h2>
+              <span className="eyebrow">Hardware</span>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-surface-900 tracking-tight mt-3">Featured Development Boards</h2>
             </div>
             <Link to="/boards" className="btn-outline text-sm py-2">
               View all boards <ArrowRightIcon className="w-4 h-4" />
@@ -232,12 +224,11 @@ export default function Home() {
             {featuredBoards.map((b, i) => (
               <motion.div
                 key={b.id}
-                {...fadeUp(i * 0.07)}
-                whileHover={{ y: -4 }}
-                className="card flex flex-col gap-3"
+                {...fadeUp(i * 0.05)}
+                className="card-hover flex flex-col gap-3"
               >
                 {/* Board image placeholder */}
-                <div className="h-24 bg-surface-50 rounded-xl border border-surface-100 flex items-center justify-center">
+                <div className="h-24 bg-surface-50 rounded-lg border border-surface-100 flex items-center justify-center">
                   <CpuIcon className="w-10 h-10 text-surface-300" />
                 </div>
                 <div className="flex items-start justify-between gap-2">
@@ -247,13 +238,13 @@ export default function Home() {
                   </div>
                   <StatusBadge status={b.status} />
                 </div>
-                <span className="inline-block bg-surface-100 text-surface-600 text-xs font-medium px-2.5 py-0.5 rounded-full w-fit">
+                <span className="badge badge-gray w-fit">
                   {b.category}
                 </span>
                 <p className="text-xs text-surface-500 font-mono">{b.spec}</p>
                 <Link
                   to={`/boards/${b.id}`}
-                  className={`mt-auto text-sm text-center rounded-xl py-2 font-semibold transition-all duration-200 ${
+                  className={`mt-auto text-sm text-center rounded-lg py-2 font-medium transition duration-150 ${
                     b.status === 'available'
                       ? 'btn-primary'
                       : 'inline-flex items-center justify-center btn-outline opacity-70'
@@ -268,19 +259,19 @@ export default function Home() {
       </section>
 
       {/* ── 5. PLATFORM FEATURES ────────────────────── */}
-      <section className="bg-surface-50 py-20">
+      <section className="bg-surface-50 py-16 sm:py-24">
         <div className="container-page">
           <motion.div {...fadeUp()} className="text-center mb-14">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-widest">Capabilities</span>
-            <h2 className="text-3xl font-bold text-surface-900 mt-2">Built for Hardware Developers</h2>
-            <p className="text-surface-500 mt-3 max-w-xl mx-auto">
+            <span className="eyebrow">Capabilities</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-surface-900 tracking-tight mt-3">Built for Hardware Developers</h2>
+            <p className="text-[15px] leading-relaxed text-surface-600 mt-3 max-w-xl mx-auto">
               Every feature is designed around the real workflow of an embedded systems engineer.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {platformFeatures.map((f, i) => (
-              <motion.div key={f.title} {...fadeUp(i * 0.07)} className="card-hover">
-                <div className="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+              <motion.div key={f.title} {...fadeUp(i * 0.05)} className="card-hover">
+                <div className="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 border border-primary-100 flex items-center justify-center mb-4">
                   <f.icon className="w-5 h-5" />
                 </div>
                 <h3 className="font-semibold text-surface-900 mb-2">{f.title}</h3>
@@ -292,20 +283,20 @@ export default function Home() {
       </section>
 
       {/* ── 6. USE CASES ────────────────────────────── */}
-      <section className="bg-white py-20">
+      <section className="bg-white py-16 sm:py-24">
         <div className="container-page">
           <motion.div {...fadeUp()} className="text-center mb-14">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-widest">Use Cases</span>
-            <h2 className="text-3xl font-bold text-surface-900 mt-2">Who Uses BoardLink</h2>
+            <span className="eyebrow">Use Cases</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-surface-900 tracking-tight mt-3">Who Uses BoardLink</h2>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-6">
             {useCases.map((u, i) => (
-              <motion.div key={u.title} {...fadeUp(i * 0.09)} className="card border-l-4 border-primary-600">
+              <motion.div key={u.title} {...fadeUp(i * 0.06)} className="card">
                 <h3 className="font-semibold text-surface-900 mb-2">{u.title}</h3>
                 <p className="text-sm text-surface-500 leading-relaxed mb-4">{u.desc}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {u.tags.map(t => (
-                    <span key={t} className="text-xs bg-primary-50 text-primary-700 font-medium px-2.5 py-0.5 rounded-full">{t}</span>
+                    <span key={t} className="badge badge-blue">{t}</span>
                   ))}
                 </div>
               </motion.div>
@@ -315,16 +306,16 @@ export default function Home() {
       </section>
 
       {/* ── 7. WHY BOARDLINK ────────────────────────── */}
-      <section className="bg-surface-50 py-20">
+      <section className="bg-surface-50 py-16 sm:py-24">
         <div className="container-page">
           <motion.div {...fadeUp()} className="text-center mb-14">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-widest">Comparison</span>
-            <h2 className="text-3xl font-bold text-surface-900 mt-2">Why BoardLink over Traditional Approaches</h2>
+            <span className="eyebrow">Comparison</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-surface-900 tracking-tight mt-3">Why BoardLink over Traditional Approaches</h2>
           </motion.div>
           <div className="max-w-3xl mx-auto space-y-5">
             {whyPoints.map((p, i) => (
-              <motion.div key={p.title} {...fadeUp(i * 0.09)} className="card flex gap-4 items-start">
-                <div className="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center shrink-0 mt-0.5">
+              <motion.div key={p.title} {...fadeUp(i * 0.06)} className="card flex gap-4 items-start">
+                <div className="w-7 h-7 rounded-lg bg-green-50 text-green-600 border border-green-100 flex items-center justify-center shrink-0 mt-0.5">
                   <CheckIcon className="w-4 h-4" />
                 </div>
                 <div>
@@ -338,21 +329,24 @@ export default function Home() {
       </section>
 
       {/* ── 8. CTA BAND ─────────────────────────────── */}
-      <section className="bg-navy-700 py-20">
+      <section className="bg-navy-700 py-16 sm:py-24">
         <div className="container-page text-center">
-          <motion.h2 {...fadeUp()} className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <motion.h2 {...fadeUp()} className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-4">
             Ready to access real hardware?
           </motion.h2>
-          <motion.p {...fadeUp(0.08)} className="text-white/60 mb-10 max-w-lg mx-auto">
+          <motion.p {...fadeUp(0.05)} className="text-[15px] leading-relaxed text-white/60 mb-10 max-w-lg mx-auto">
             Join over 1,480 developers already using BoardLink to build firmware on physical boards from their browser.
           </motion.p>
-          <motion.div {...fadeUp(0.14)} className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/register" className="btn-primary px-8 py-3 text-base">
+          <motion.div {...fadeUp(0.1)} className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              to="/register"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-white text-navy-700 font-medium text-base shadow-xs hover:bg-surface-100 transition duration-150"
+            >
               Get Started Free
             </Link>
             <Link
               to="/docs"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl border border-white/30 text-white font-semibold text-base hover:bg-white/10 transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg border border-white/30 text-white font-medium text-base hover:bg-white/10 transition duration-150"
             >
               <BookIcon className="w-4 h-4" />
               Read the Docs

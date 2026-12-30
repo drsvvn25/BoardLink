@@ -81,7 +81,7 @@ export default function BoardDetail() {
           <div className="space-y-5">
 
             {/* Main image placeholder */}
-            <div className="bg-surface-100 rounded-2xl h-72 flex flex-col items-center justify-center border border-surface-200">
+            <div className="bg-surface-100 rounded-xl h-72 flex flex-col items-center justify-center border border-surface-200">
               <CpuIcon className="w-16 h-16 text-surface-300 mb-3" />
               <p className="text-surface-400 font-medium text-sm">{board.shortName}</p>
               <p className="text-surface-300 text-xs mt-1">Node #{board.id}</p>
@@ -97,10 +97,10 @@ export default function BoardDetail() {
               ].map(thumb => (
                 <div
                   key={thumb.label}
-                  className={`flex-1 h-16 rounded-xl flex items-center justify-center text-xs font-medium cursor-pointer transition-all duration-150 border ${
+                  className={`flex-1 h-16 rounded-lg flex items-center justify-center text-xs font-medium cursor-pointer transition duration-150 border ${
                     thumb.active
-                      ? 'border-primary-500 bg-primary-50 text-primary-700'
-                      : 'border-surface-200 bg-white text-surface-400 hover:border-surface-300'
+                      ? 'border-navy-700 bg-navy-50 text-navy-700'
+                      : 'border-surface-200 bg-white text-surface-500 hover:border-surface-300 hover:text-surface-700'
                   }`}
                 >
                   {thumb.label}
@@ -115,7 +115,7 @@ export default function BoardDetail() {
                   <button
                     key={tab}
                     onClick={() => setActiveTab(i)}
-                    className={`px-5 py-3 text-sm font-medium border-b-2 transition-all duration-200 whitespace-nowrap ${
+                    className={`px-5 py-3 text-sm font-medium border-b-2 transition duration-150 whitespace-nowrap ${
                       activeTab === i
                         ? 'border-primary-600 text-primary-600'
                         : 'border-transparent text-surface-500 hover:text-surface-700'
@@ -180,7 +180,7 @@ export default function BoardDetail() {
 
           {/* ── RIGHT COLUMN (sticky booking panel) ─── */}
           <div className="sticky top-20 space-y-4">
-            <div className="card shadow-card-md space-y-5">
+            <div className="card space-y-5">
 
               {/* Sub-header */}
               <div className="flex items-center justify-between">
@@ -193,7 +193,7 @@ export default function BoardDetail() {
 
               {/* Board title */}
               <div>
-                <h1 className="text-xl font-bold text-surface-900 leading-tight">{board.name}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight text-surface-900 leading-tight">{board.name}</h1>
                 <p className="text-sm text-surface-500 mt-2 leading-relaxed">{board.description}</p>
               </div>
 
@@ -250,10 +250,10 @@ export default function BoardDetail() {
                     <button
                       key={d}
                       onClick={() => setDuration(d)}
-                      className={`py-2 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                      className={`py-2 rounded-lg text-xs font-medium transition duration-150 ${
                         duration === d
-                          ? 'bg-primary-600 text-white shadow-blue'
-                          : 'bg-surface-100 text-surface-600 hover:bg-surface-200'
+                          ? 'bg-navy-700 text-white shadow-sm'
+                          : 'bg-surface-100 text-surface-600 hover:bg-surface-200 hover:text-surface-900'
                       }`}
                     >
                       {d}

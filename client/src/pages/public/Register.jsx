@@ -64,92 +64,57 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex">
-
-      {/* ── LEFT PANEL ─────────────────────────────── */}
-      <div className="hidden lg:flex lg:w-1/2 bg-navy-700 flex-col justify-between p-10 relative overflow-hidden">
-        <div className="absolute inset-0 bg-dot-navy opacity-40 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary-600/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-surface-50 flex flex-col items-center justify-center px-4 py-12 animate-fade-in">
+      <div className="w-full max-w-sm">
 
         {/* Logo */}
-        <div className="relative flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center">
-            <svg className="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+        <div className="flex items-center justify-center gap-2.5 mb-7">
+          <div className="w-9 h-9 rounded-lg bg-navy-700 flex items-center justify-center">
+            <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
               <path d="M4 6h4v4H4zm0 8h4v4H4zm8-8h4v4h-4zm0 8h4v4h-4zM8 4v2H6V4zm0 14v2H6v-2zm8-14v2h-2V4zm0 14v2h-2v-2zM4 10h2v4H4zm14 0h2v4h-2zM10 4h4v2h-4zm0 14h4v2h-4z" />
             </svg>
           </div>
           <div>
-            <div className="text-white font-bold text-base">BoardLink</div>
-            <div className="text-white/40 text-[10px] leading-none">My Chip Server</div>
+            <div className="text-surface-900 font-semibold text-base leading-none">BoardLink</div>
+            <div className="text-surface-400 text-[10px] leading-none mt-1">My Chip Server</div>
           </div>
         </div>
 
-        {/* Status */}
-        <div className="relative flex items-center gap-2 mt-4">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-          </span>
-          <span className="text-xs text-emerald-400 font-medium">US-West &amp; EU-Central Clusters Online</span>
-        </div>
-
-        {/* Copy */}
-        <div className="relative flex-1 flex flex-col justify-center py-12">
-          <h2 className="text-4xl font-bold text-white leading-tight mb-5">
-            Start building on real microcontrollers today.
-          </h2>
-          <p className="text-white/60 text-base leading-relaxed max-w-sm mb-10">
-            Your free account gives you instant access to ESP32, STM32, Arduino, and Raspberry Pi boards
-            without any hardware to buy or software to install.
-          </p>
-          <ul className="space-y-3">
-            {perks.map(p => (
-              <li key={p} className="flex items-center gap-3 text-sm text-white/70">
-                <span className="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center shrink-0">
-                  <CheckIcon className="w-3 h-3 text-green-400" />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Footer */}
-        <div className="relative flex items-center justify-between text-xs text-white/30 pt-4 border-t border-white/10">
-          <span className="flex items-center gap-1">
-            <ShieldIcon className="w-3.5 h-3.5" />
-            JWT · TLS 1.3 Hardware Tunnel
-          </span>
-          <span>v2.4.0</span>
-        </div>
-      </div>
-
-      {/* ── RIGHT PANEL ────────────────────────────── */}
-      <div className="flex-1 flex items-center justify-center px-6 py-12 bg-white overflow-y-auto">
-        <div className="w-full max-w-sm">
+        {/* Card */}
+        <div className="card p-6 sm:p-8">
 
           {/* Tab switcher */}
-          <div className="flex border border-surface-200 rounded-xl p-1 mb-8">
+          <div className="flex gap-1 border border-surface-200 rounded-lg p-1 mb-7 bg-surface-50">
             <Link
               to="/login"
-              className="flex-1 text-center py-2 rounded-lg text-surface-500 text-sm font-medium hover:text-surface-700 transition-colors"
+              className="flex-1 text-center py-1.5 rounded-md text-surface-500 text-sm font-medium hover:text-surface-700 transition-colors"
             >
               Sign In
             </Link>
-            <span className="flex-1 text-center py-2 rounded-lg bg-navy-700 text-white text-sm font-semibold">
+            <span className="flex-1 text-center py-1.5 rounded-md bg-white border border-surface-200 shadow-xs text-surface-900 text-sm font-semibold">
               Create Account
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold text-surface-900 mb-1">Create your account</h1>
-          <p className="text-surface-500 text-sm mb-7">
+          <h1 className="text-2xl font-semibold tracking-tight text-surface-900 mb-1.5">Create your account</h1>
+          <p className="text-[15px] leading-relaxed text-surface-600 mb-6">
             Free tier included. No credit card required.
           </p>
 
           {/* Error banner */}
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-              <span className="shrink-0 mt-0.5">⚠</span>
+            <div className="mb-5 flex items-start gap-2.5 p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+              <svg
+                className="w-4 h-4 shrink-0 mt-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
               {error}
             </div>
           )}
@@ -291,7 +256,7 @@ export default function Register() {
           <div className="mt-6 space-y-2">
             {perks.map(p => (
               <div key={p} className="flex items-center gap-2 text-xs text-surface-500">
-                <CheckIcon className="w-3.5 h-3.5 text-green-500 shrink-0" />
+                <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 {p}
               </div>
             ))}
@@ -305,15 +270,39 @@ export default function Register() {
             <Link to="/" className="text-primary-600 hover:underline">Privacy Policy</Link>.
           </p>
 
-          <div className="mt-5 text-center text-sm text-surface-500">
+          <div className="mt-4 text-center text-sm text-surface-500">
             Already have an account?{' '}
             <Link to="/login" className="text-primary-600 font-medium hover:text-primary-700 transition-colors">
               Sign in
             </Link>
           </div>
         </div>
-      </div>
 
+        {/* Supporting copy */}
+        <div className="mt-8 text-center">
+          <div className="flex items-center justify-center gap-1.5 text-xs text-surface-400 mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            US-West &amp; EU-Central Clusters Online
+          </div>
+
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-surface-900 mb-2">
+            Start building on real microcontrollers today.
+          </h2>
+          <p className="text-[15px] leading-relaxed text-surface-600">
+            Your free account gives you instant access to ESP32, STM32, Arduino, and Raspberry Pi boards
+            without any hardware to buy or software to install.
+          </p>
+
+          <div className="flex items-center justify-between text-xs text-surface-400 mt-6 pt-4 border-t border-surface-200">
+            <span className="flex items-center gap-1.5">
+              <ShieldIcon className="w-3.5 h-3.5" />
+              JWT · TLS 1.3 Hardware Tunnel
+            </span>
+            <span>v2.4.0</span>
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 }

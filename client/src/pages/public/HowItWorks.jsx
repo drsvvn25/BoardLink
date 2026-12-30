@@ -72,29 +72,29 @@ export default function HowItWorks() {
     <div className="bg-surface-50">
 
       {/* Page header */}
-      <section className="bg-navy-700 text-white py-16">
-        <div className="container-page text-center">
-          <span className="inline-block text-xs font-semibold text-cyan-400 uppercase tracking-widest mb-3">Platform Guide</span>
-          <h1 className="text-4xl font-bold mb-4">How BoardLink Works</h1>
-          <p className="text-white/60 max-w-xl mx-auto text-lg leading-relaxed">
+      <section className="bg-white border-b border-surface-200 py-16">
+        <div className="container-page text-center animate-slide-up">
+          <span className="eyebrow mb-3">Platform Guide</span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-4">How BoardLink Works</h1>
+          <p className="text-surface-600 max-w-xl mx-auto text-[15px] leading-relaxed">
             Remote access to real microcontrollers in six straightforward steps — from sign-up to live hardware in minutes.
           </p>
         </div>
       </section>
 
       {/* Steps */}
-      <section className="container-page py-16">
+      <section className="container-page py-16 sm:py-24">
         <div className="max-w-3xl mx-auto space-y-6">
           {steps.map((step, i) => (
             <div
               key={step.n}
-              className="card flex gap-5 items-start"
+              className={`card flex gap-5 items-start animate-slide-up ${`stagger-${Math.min(i + 1, 5)}`}`}
             >
-              <div className="w-11 h-11 rounded-full bg-navy-700 text-white flex items-center justify-center font-bold text-base shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-navy-700 text-white flex items-center justify-center font-semibold text-sm shrink-0">
                 {step.n}
               </div>
               <div className="pt-1">
-                <h3 className="font-semibold text-surface-900 text-lg mb-1.5">{step.title}</h3>
+                <h3 className="font-semibold text-surface-900 text-base mb-1.5">{step.title}</h3>
                 <p className="text-surface-500 leading-relaxed text-sm">{step.desc}</p>
               </div>
               {/* Connecting line (not last) */}
@@ -107,31 +107,31 @@ export default function HowItWorks() {
 
         {/* Visual connector */}
         <div className="max-w-3xl mx-auto mt-8 flex justify-center">
-          <div className="flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-6 py-3">
-            <div className="w-2 h-2 rounded-full bg-green-500" />
-            <span className="text-sm font-medium text-green-700">Your firmware is running on physical hardware in the cloud.</span>
+          <div className="flex items-center gap-3 bg-white border border-surface-200 rounded-lg px-6 py-3 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-green-500 inline-block" />
+            <span className="text-sm text-surface-600">Your firmware is running on physical hardware in the cloud.</span>
           </div>
         </div>
       </section>
 
       {/* Supported hardware */}
-      <section className="bg-white py-16 border-t border-surface-200">
+      <section className="bg-white py-16 sm:py-24 border-t border-surface-200">
         <div className="container-page">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold text-primary-600 uppercase tracking-widest">Hardware</span>
-            <h2 className="text-3xl font-bold text-surface-900 mt-2">Supported Hardware Categories</h2>
-            <p className="text-surface-500 mt-3 max-w-xl mx-auto">
+            <span className="eyebrow">Hardware</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-surface-900 tracking-tight mt-3">Supported Hardware Categories</h2>
+            <p className="text-[15px] leading-relaxed text-surface-600 mt-3 max-w-xl mx-auto">
               Every board on the platform is a physical device maintained and replaced by the BoardLink team.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {hardwareCategories.map(cat => (
               <div key={cat.name} className="card text-center">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 ${cat.color}`}>
+                <div className="w-12 h-12 rounded-lg bg-primary-50 text-primary-600 border border-primary-100 flex items-center justify-center mx-auto mb-4">
                   <cat.icon className="w-6 h-6" />
                 </div>
                 <h3 className="font-semibold text-surface-900 mb-1">{cat.name}</h3>
-                <span className="inline-block text-xs font-medium text-surface-400 mb-3">{cat.count}</span>
+                <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-surface-400 mb-3">{cat.count}</span>
                 <p className="text-sm text-surface-500 leading-relaxed">{cat.desc}</p>
               </div>
             ))}
@@ -140,10 +140,10 @@ export default function HowItWorks() {
       </section>
 
       {/* CTA */}
-      <section className="bg-surface-50 py-16 border-t border-surface-200">
+      <section className="bg-surface-50 py-16 sm:py-24 border-t border-surface-200">
         <div className="container-page text-center">
-          <h2 className="text-2xl font-bold text-surface-900 mb-3">Ready to get started?</h2>
-          <p className="text-surface-500 mb-8 max-w-md mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-surface-900 mb-3">Ready to get started?</h2>
+          <p className="text-[15px] leading-relaxed text-surface-600 mb-8 max-w-md mx-auto">
             Create a free account and reserve your first board in under two minutes.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

@@ -17,16 +17,17 @@ export default function DashSettings() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-bold text-surface-900">Settings</h1>
-        <p className="text-sm text-surface-500 mt-0.5">Manage your account preferences.</p>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}>
+        <h1 className="text-2xl font-semibold tracking-tight text-surface-900">Settings</h1>
+        <p className="text-sm text-surface-500 mt-1">Manage your account preferences.</p>
       </motion.div>
 
       {/* Profile */}
       <div className="card">
         <div className="flex items-center gap-2 mb-5">
-          <SettingsIcon className="w-4.5 h-4.5 text-primary-600" />
-          <h2 className="font-bold text-surface-900">Profile</h2>
+          <SettingsIcon className="w-4 h-4 text-primary-600" />
+          <h2 className="text-base font-semibold tracking-tight text-surface-900">Profile</h2>
         </div>
         <form onSubmit={handleSave} className="space-y-4">
           <div className="space-y-1.5">
@@ -39,7 +40,7 @@ export default function DashSettings() {
           </div>
           <div className="flex items-center gap-3">
             <button type="submit" className="btn-primary text-sm">Save changes</button>
-            {saved && <span className="text-sm text-green-600 font-medium">✓ Saved!</span>}
+            {saved && <span className="badge-green">✓ Saved!</span>}
           </div>
         </form>
       </div>
@@ -47,8 +48,8 @@ export default function DashSettings() {
       {/* Security */}
       <div className="card">
         <div className="flex items-center gap-2 mb-5">
-          <ShieldIcon className="w-4.5 h-4.5 text-primary-600" />
-          <h2 className="font-bold text-surface-900">Security</h2>
+          <ShieldIcon className="w-4 h-4 text-primary-600" />
+          <h2 className="text-base font-semibold tracking-tight text-surface-900">Security</h2>
         </div>
         <div className="space-y-4">
           <div className="flex items-center justify-between py-2">
@@ -63,7 +64,7 @@ export default function DashSettings() {
 
       {/* Danger zone */}
       <div className="card border-red-200 bg-red-50/50">
-        <h2 className="font-bold text-red-800 mb-3">Danger Zone</h2>
+        <h2 className="text-base font-semibold tracking-tight text-red-800 mb-3">Danger Zone</h2>
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-red-700">Delete account</p>

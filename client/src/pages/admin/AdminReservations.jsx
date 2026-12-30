@@ -23,9 +23,10 @@ export default function AdminReservations() {
 
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-bold text-surface-900">Reservation Management</h1>
-        <p className="text-sm text-surface-500 mt-0.5">View, monitor, and manage all customer hardware reservations.</p>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}>
+        <h1 className="text-2xl font-semibold tracking-tight text-surface-900">Reservation Management</h1>
+        <p className="text-sm text-surface-500 mt-1">View, monitor, and manage all customer hardware reservations.</p>
       </motion.div>
 
       <div className="flex flex-col sm:flex-row gap-3">
@@ -41,7 +42,7 @@ export default function AdminReservations() {
       <div className="card p-0 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-surface-50 border-b border-surface-200">
+            <tr>
               <th className="table-header text-left">ID</th>
               <th className="table-header text-left">Board</th>
               <th className="table-header text-left">Customer</th>
@@ -53,19 +54,21 @@ export default function AdminReservations() {
           </thead>
           <tbody>
             {filtered.map(r => (
-              <tr key={r.id} className="border-b border-surface-100 hover:bg-surface-50">
+              <tr key={r.id} className="hover:bg-surface-50 transition-colors">
                 <td className="table-cell font-mono text-xs text-surface-500">{r.id}</td>
                 <td className="table-cell font-medium">{r.board}</td>
                 <td className="table-cell text-surface-600 text-xs">{r.customer}</td>
                 <td className="table-cell text-xs">{r.start}</td>
                 <td className="table-cell text-xs">{r.end}</td>
                 <td className="table-cell"><span className={`badge ${statusStyle[r.status]} capitalize`}>{r.status}</span></td>
-                <td className="table-cell text-right flex justify-end gap-1.5">
-                  <button className="btn-ghost text-xs py-1.5 px-2.5">View</button>
-                  {r.status === 'active' || r.status === 'upcoming'
-                    ? <button className="btn-danger text-xs py-1.5 px-2.5">Cancel</button>
-                    : null
-                  }
+                <td className="table-cell text-right">
+                  <div className="flex items-center justify-end gap-1.5">
+                    <button className="btn-ghost text-xs py-1.5 px-2.5">View</button>
+                    {r.status === 'active' || r.status === 'upcoming'
+                      ? <button className="btn-danger text-xs py-1.5 px-2.5">Cancel</button>
+                      : null
+                    }
+                  </div>
                 </td>
               </tr>
             ))}

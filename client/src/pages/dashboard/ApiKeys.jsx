@@ -12,11 +12,12 @@ export default function ApiKeys() {
 
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
         className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-surface-900">API Keys</h1>
-          <p className="text-sm text-surface-500 mt-0.5">Authenticate programmatic access to the BoardLink REST API.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-surface-900">API Keys</h1>
+          <p className="text-sm text-surface-500 mt-1">Authenticate programmatic access to the BoardLink REST API.</p>
         </div>
         <button className="btn-primary text-sm gap-1.5">
           <PlusIcon className="w-4 h-4" /> Generate New Key
@@ -24,11 +25,11 @@ export default function ApiKeys() {
       </motion.div>
 
       {/* Info callout */}
-      <div className="card bg-primary-50 border-primary-100 flex gap-3">
+      <div className="card bg-primary-50/60 border-primary-100 flex gap-3">
         <KeyIcon className="w-5 h-5 text-primary-600 shrink-0 mt-0.5" />
         <div>
-          <p className="text-sm font-semibold text-primary-800 mb-0.5">Keep your API keys secure</p>
-          <p className="text-xs text-primary-700">Keys grant access to your account. Store them in environment variables, not in code. Keys are shown only once at creation.</p>
+          <p className="text-sm font-semibold text-primary-800 mb-1">Keep your API keys secure</p>
+          <p className="text-[13px] leading-relaxed text-primary-700">Keys grant access to your account. Store them in environment variables, not in code. Keys are shown only once at creation.</p>
         </div>
       </div>
 
@@ -41,7 +42,7 @@ export default function ApiKeys() {
           <span className="text-right">Actions</span>
         </div>
         {sampleKeys.map(k => (
-          <div key={k.id} className="grid grid-cols-5 items-center hover:bg-surface-50">
+          <div key={k.id} className="grid grid-cols-5 items-center hover:bg-surface-50 transition-colors">
             <div className="table-cell">
               <p className="text-sm font-medium text-surface-800">{k.name}</p>
               <p className="text-xs text-surface-400">{k.scope}</p>
@@ -65,8 +66,8 @@ export default function ApiKeys() {
       </div>
 
       <div className="card bg-surface-50 border-surface-200">
-        <p className="text-xs text-surface-500 font-semibold uppercase tracking-wider mb-3">Usage Example</p>
-        <div className="bg-navy-950 rounded-xl p-4 font-mono text-xs text-green-400 overflow-x-auto">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface-500 mb-3">Usage Example</p>
+        <div className="bg-navy-950 rounded-lg p-4 font-mono text-xs text-green-400 overflow-x-auto">
           <div className="text-surface-400">{'# Query available boards using your API key'}</div>
           <div>{'curl -X GET "https://api.boardlink.dev/v1/boards?status=available" \\'}</div>
           <div>{'  -H "Authorization: Bearer YOUR_API_KEY" \\'}</div>

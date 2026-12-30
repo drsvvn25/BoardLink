@@ -27,18 +27,18 @@ export default function DashboardLayout() {
   const handleLogout = () => { logout(); navigate('/'); };
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full bg-navy-700">
+    <div className="flex flex-col h-full bg-navy-900">
       {/* Logo */}
-      <div className="px-5 py-4 border-b border-white/[0.08]">
+      <div className="px-5 h-16 flex items-center border-b border-white/[0.08]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-            <svg className="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+          <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
               <path d="M4 6h4v4H4zm0 8h4v4H4zm8-8h4v4h-4zm0 8h4v4h-4zM8 4v2H6V4zm0 14v2H6v-2zm8-14v2h-2V4zm0 14v2h-2v-2zM4 10h2v4H4zm14 0h2v4h-2zM10 4h4v2h-4zm0 14h4v2h-4z"/>
             </svg>
           </div>
           <div>
-            <div className="text-white font-bold text-sm leading-tight">BoardLink</div>
-            <div className="text-cyan-400 text-[10px] font-medium">Developer Console</div>
+            <div className="text-white font-semibold text-sm leading-tight">BoardLink</div>
+            <div className="text-surface-500 text-[10px] font-medium">Developer Console</div>
           </div>
         </div>
       </div>
@@ -61,11 +61,11 @@ export default function DashboardLayout() {
 
       {/* Bottom */}
       <div className="px-3 pb-4 border-t border-white/[0.08] pt-3 space-y-1">
-        <Link to="/admin" className="nav-item nav-item-inactive text-cyan-400 hover:text-cyan-300">
+        <Link to="/admin" className="nav-item nav-item-inactive">
           <SwitchIcon className="w-4 h-4 shrink-0" />
           <span>Switch to Admin Panel</span>
         </Link>
-        <button onClick={handleLogout} className="nav-item nav-item-inactive w-full text-left hover:text-red-400">
+        <button onClick={handleLogout} className="nav-item nav-item-inactive w-full text-left hover:text-white/80">
           <LogOutIcon className="w-4 h-4 shrink-0" />
           <span>Logout</span>
         </button>
@@ -74,9 +74,9 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="flex h-screen bg-surface-100 overflow-hidden">
+    <div className="flex h-screen bg-surface-50 overflow-hidden">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex w-56 flex-col shrink-0">
+      <aside className="hidden lg:flex w-56 flex-col shrink-0 border-r border-white/[0.06]">
         <SidebarContent />
       </aside>
 
@@ -85,9 +85,9 @@ export default function DashboardLayout() {
         {sidebarOpen && (
           <>
             <motion.div key="ov" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setSidebarOpen(false)} />
+              className="lg:hidden fixed inset-0 z-40 bg-surface-900/40" onClick={() => setSidebarOpen(false)} />
             <motion.div key="dr" initial={{ x: -224 }} animate={{ x: 0 }} exit={{ x: -224 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
               className="lg:hidden fixed inset-y-0 left-0 z-50 w-56">
               <SidebarContent />
             </motion.div>
@@ -98,7 +98,7 @@ export default function DashboardLayout() {
       {/* Main */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Top bar */}
-        <header className="bg-white border-b border-surface-200 px-5 py-3 flex items-center gap-4 shrink-0">
+        <header className="bg-white border-b border-surface-200 px-5 h-16 flex items-center gap-4 shrink-0">
           <button className="lg:hidden p-2 rounded-lg hover:bg-surface-100" onClick={() => setSidebarOpen(true)}>
             <MenuIcon className="w-5 h-5 text-surface-600" />
           </button>
@@ -110,7 +110,7 @@ export default function DashboardLayout() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search boards, reservations, or workspaces..."
-              className="w-full pl-9 pr-4 py-2 text-sm border border-surface-200 rounded-xl bg-surface-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all"
+              className="w-full pl-9 pr-4 py-2 text-sm border border-surface-200 rounded-lg bg-surface-50 focus:outline-none focus:ring-2 focus:ring-navy-700/15 focus:border-navy-700 focus:bg-white transition duration-150"
             />
           </div>
 
@@ -126,10 +126,10 @@ export default function DashboardLayout() {
             {user && (
               <div className="flex items-center gap-2.5">
                 <div className="text-right hidden sm:block">
-                  <div className="text-sm font-semibold text-surface-800 leading-tight">{user.name}</div>
-                  <div className="text-xs text-surface-400 capitalize">{user.role}</div>
+                  <div className="text-sm font-medium text-surface-800 leading-tight">{user.name}</div>
+                  <div className="text-[11px] text-surface-400 capitalize">{user.role}</div>
                 </div>
-                <div className="w-9 h-9 rounded-xl bg-navy-700 flex items-center justify-center text-white font-bold text-sm shrink-0">
+                <div className="w-9 h-9 rounded-full bg-navy-700 flex items-center justify-center text-white font-semibold text-sm shrink-0">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
               </div>

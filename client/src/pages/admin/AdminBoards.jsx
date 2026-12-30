@@ -29,11 +29,12 @@ export default function AdminBoards() {
 
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
         className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-surface-900">Board Management</h1>
-          <p className="text-sm text-surface-500 mt-0.5">Add, configure, and monitor physical microcontroller boards across server nodes.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-surface-900">Board Management</h1>
+          <p className="text-sm text-surface-500 mt-1">Add, configure, and monitor physical microcontroller boards across server nodes.</p>
         </div>
         <button className="btn-primary text-sm gap-1.5">
           <PlusIcon className="w-4 h-4" /> Add New Board
@@ -55,11 +56,12 @@ export default function AdminBoards() {
       </div>
 
       {/* Table */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut', delay: 0.08 }}
         className="card p-0 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-surface-200 bg-surface-50">
+            <tr>
               <th className="table-header w-10">
                 <input type="checkbox" onChange={toggleAll}
                   checked={selected.length === filtered.length && filtered.length > 0}
@@ -74,7 +76,7 @@ export default function AdminBoards() {
           </thead>
           <tbody>
             {filtered.map(b => (
-              <tr key={b.id} className="border-b border-surface-100 hover:bg-surface-50 transition-colors">
+              <tr key={b.id} className="hover:bg-surface-50 transition-colors">
                 <td className="table-cell w-10">
                   <input type="checkbox" checked={selected.includes(b.id)} onChange={() => toggle(b.id)}
                     className="rounded" />
@@ -82,7 +84,7 @@ export default function AdminBoards() {
                 <td className="table-cell font-mono text-xs text-surface-500">{b.id}</td>
                 <td className="table-cell">
                   <p className="font-semibold text-surface-900">{b.name}</p>
-                  <p className="text-xs text-primary-600">{b.manufacturer} · {b.category}</p>
+                  <p className="text-xs text-surface-500">{b.manufacturer} · {b.category}</p>
                 </td>
                 <td className="table-cell font-mono text-xs text-surface-500">{b.server}</td>
                 <td className="table-cell">

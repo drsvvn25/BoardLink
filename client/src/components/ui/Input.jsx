@@ -14,9 +14,9 @@ export default function Input({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={name} className="block text-sm font-medium text-surface-700">
+        <label htmlFor={name} className="block text-[13px] font-medium text-surface-700">
           {label}
-          {required && <span className="text-primary-600 ml-0.5">*</span>}
+          {required && <span className="text-red-500 ml-0.5">*</span>}
         </label>
       )}
       <input

@@ -17,11 +17,12 @@ export default function AdminDocsMgmt() {
 
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
         className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-surface-900">Documentation Management</h1>
-          <p className="text-sm text-surface-500 mt-0.5">Create, edit, and publish documentation articles.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-surface-900">Documentation Management</h1>
+          <p className="text-sm text-surface-500 mt-1">Create, edit, and publish documentation articles.</p>
         </div>
         <button className="btn-primary text-sm gap-1.5"><PlusIcon className="w-4 h-4" /> New Article</button>
       </motion.div>
@@ -29,7 +30,7 @@ export default function AdminDocsMgmt() {
       <div className="card p-0 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-surface-50 border-b border-surface-200">
+            <tr>
               <th className="table-header text-left">Title</th>
               <th className="table-header text-left">Category</th>
               <th className="table-header text-left">Status</th>
@@ -39,11 +40,11 @@ export default function AdminDocsMgmt() {
           </thead>
           <tbody>
             {articles_.map(a => (
-              <tr key={a.id} className="border-b border-surface-100 hover:bg-surface-50">
+              <tr key={a.id} className="hover:bg-surface-50 transition-colors">
                 <td className="table-cell">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <BookIcon className="w-4 h-4 text-surface-400 shrink-0" />
-                    <span className="font-medium">{a.title}</span>
+                    <span className="font-medium text-surface-900">{a.title}</span>
                   </div>
                 </td>
                 <td className="table-cell">
@@ -56,9 +57,11 @@ export default function AdminDocsMgmt() {
                   </button>
                 </td>
                 <td className="table-cell text-xs text-surface-500">{a.updated}</td>
-                <td className="table-cell text-right flex justify-end gap-1.5">
-                  <button className="btn-ghost text-xs py-1.5 px-2.5"><EditIcon className="w-3.5 h-3.5" /></button>
-                  <button className="btn-ghost text-xs py-1.5 px-2.5 hover:text-red-600"><TrashIcon className="w-3.5 h-3.5" /></button>
+                <td className="table-cell text-right">
+                  <div className="flex items-center justify-end gap-1.5">
+                    <button className="btn-ghost text-xs py-1.5 px-2.5" aria-label="Edit article"><EditIcon className="w-3.5 h-3.5" /></button>
+                    <button className="btn-ghost text-xs py-1.5 px-2.5 hover:text-red-600" aria-label="Delete article"><TrashIcon className="w-3.5 h-3.5" /></button>
+                  </div>
                 </td>
               </tr>
             ))}

@@ -11,15 +11,16 @@ const logs = [
 export default function AdminAudit() {
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-2xl font-bold text-surface-900">Audit Logs</h1>
-        <p className="text-sm text-surface-500 mt-0.5">Tamper-evident record of all administrative and user actions.</p>
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}>
+        <h1 className="text-2xl font-semibold tracking-tight text-surface-900">Audit Logs</h1>
+        <p className="text-sm text-surface-500 mt-1">Tamper-evident record of all administrative and user actions.</p>
       </motion.div>
 
       <div className="card p-0 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-surface-50 border-b border-surface-200">
+            <tr>
               <th className="table-header text-left">Actor</th>
               <th className="table-header text-left">Action</th>
               <th className="table-header text-left">Target</th>
@@ -29,10 +30,10 @@ export default function AdminAudit() {
           </thead>
           <tbody>
             {logs.map(l => (
-              <tr key={l.id} className="border-b border-surface-100 hover:bg-surface-50">
+              <tr key={l.id} className="hover:bg-surface-50 transition-colors">
                 <td className="table-cell text-xs text-surface-600">{l.actor}</td>
-                <td className="table-cell font-medium">{l.action}</td>
-                <td className="table-cell font-mono text-xs text-primary-600">{l.target}</td>
+                <td className="table-cell font-medium text-surface-900">{l.action}</td>
+                <td className="table-cell font-mono text-xs text-surface-600">{l.target}</td>
                 <td className="table-cell font-mono text-xs text-surface-500">{l.ip}</td>
                 <td className="table-cell text-xs text-surface-400">{l.time}</td>
               </tr>

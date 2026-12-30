@@ -16,7 +16,7 @@ const TERMINAL_LINES = [
   { t: 'serial',text: 'I (1200) SENSOR: Temperature: 24.5°C  Humidity: 61%' },
 ];
 
-const lineColor = { cmd: 'text-cyan-400', out: 'text-surface-400', ok: 'text-green-400', serial: 'text-amber-300' };
+const lineColor = { cmd: 'text-white', out: 'text-surface-400', ok: 'text-green-400', serial: 'text-amber-300' };
 
 const GPIO_PINS = [
   { name: 'GPIO0',  state: 'LOW',  dir: 'IN'  },
@@ -66,7 +66,7 @@ export default function Workspace() {
         {/* Left panel: Board info */}
         <aside className="w-52 border-r border-surface-200 bg-white flex flex-col shrink-0 overflow-y-auto hidden lg:flex">
           <div className="p-4 border-b border-surface-100">
-            <p className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-2">Board Info</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface-500 mb-2">Board Info</p>
             <div className="space-y-2">
               {[
                 ['Model',    'ESP32-S3-DevKitC-1'],
@@ -84,14 +84,14 @@ export default function Workspace() {
             </div>
           </div>
           <div className="p-4">
-            <p className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-3">GPIO Status</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface-500 mb-3">GPIO Status</p>
             <div className="space-y-1.5">
               {GPIO_PINS.map(p => (
                 <div key={p.name} className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-surface-600">{p.name}</span>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     <span className="text-[10px] text-surface-400">{p.dir}</span>
-                    <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${p.state === 'HIGH' ? 'bg-green-100 text-green-700' : 'bg-surface-100 text-surface-500'}`}>{p.state}</span>
+                    <span className={p.state === 'HIGH' ? 'badge-green' : 'badge-gray'}>{p.state}</span>
                   </div>
                 </div>
               ))}
@@ -123,14 +123,14 @@ export default function Workspace() {
               <div key={i} className={lineColor[l.t]}>{l.text}</div>
             ))}
             <div className="flex items-center gap-1 mt-2">
-              <span className="text-cyan-400">$</span>
-              <span className="w-2 h-4 bg-cyan-400 animate-pulse" />
+              <span className="text-green-400">$</span>
+              <span className="w-2 h-4 bg-green-400 animate-pulse" />
             </div>
           </div>
 
           {/* Input bar */}
           <div className="border-t border-white/10 px-4 py-3 flex items-center gap-3 shrink-0 bg-navy-900">
-            <span className="text-cyan-400 font-mono text-sm shrink-0">$</span>
+            <span className="text-green-400 font-mono text-sm shrink-0">$</span>
             <input
               className="flex-1 bg-transparent font-mono text-sm text-white outline-none placeholder:text-white/30"
               placeholder="Enter command..."
@@ -141,7 +141,7 @@ export default function Workspace() {
         {/* Right panel: Status */}
         <aside className="w-52 border-l border-surface-200 bg-white flex-col shrink-0 overflow-y-auto hidden xl:flex">
           <div className="p-4 border-b border-surface-100">
-            <p className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-3">Connection</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface-500 mb-3">Connection</p>
             <div className="space-y-2">
               {[
                 ['Protocol', 'TLS 1.3 Tunnel'],
@@ -157,7 +157,7 @@ export default function Workspace() {
             </div>
           </div>
           <div className="p-4">
-            <p className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-3">Actions</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-surface-500 mb-3">Actions</p>
             <div className="space-y-2">
               <button className="btn-outline w-full text-xs py-2">Upload Firmware</button>
               <button className="btn-ghost w-full text-xs py-2">Clear Logs</button>

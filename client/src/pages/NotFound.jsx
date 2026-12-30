@@ -7,19 +7,18 @@ export default function NotFound() {
   return (
     <div className="min-h-[75vh] flex flex-col items-center justify-center text-center px-4">
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
         className="max-w-sm"
       >
-        <div className="relative mb-6 select-none">
-          <span className="text-[9rem] font-black text-surface-100 leading-none block">404</span>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-5xl animate-float">🤖</div>
-          </div>
+        <div className="mb-6 select-none">
+          <span className="block text-[9rem] font-semibold leading-none tracking-tight text-surface-200">
+            404
+          </span>
         </div>
-        <h1 className="text-2xl font-black text-surface-900 mb-2">Page not found</h1>
-        <p className="text-surface-500 mb-8">
+        <h1 className="text-3xl font-semibold tracking-tight text-surface-900 mb-2">Page not found</h1>
+        <p className="text-[15px] leading-relaxed text-surface-600 mb-8">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">

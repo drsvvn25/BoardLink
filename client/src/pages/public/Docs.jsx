@@ -40,12 +40,12 @@ function CodeBlock({ lang, code }) {
   return (
     <div className="rounded-xl overflow-hidden border border-surface-700 my-5">
       <div className="flex items-center justify-between bg-surface-800 px-4 py-2">
-        <span className="text-xs font-mono font-semibold text-cyan-400">{lang}</span>
+        <span className="text-xs font-mono font-semibold text-surface-300 uppercase tracking-[0.16em]">{lang}</span>
         <button
           onClick={handleCopy}
-          className="text-xs text-surface-400 hover:text-white transition-colors px-2.5 py-1 rounded bg-surface-700 hover:bg-surface-600 font-medium"
+          className="text-xs text-surface-300 hover:text-white transition-colors px-2.5 py-1 rounded-md bg-surface-700 hover:bg-surface-600 font-medium"
         >
-          {copied ? '✓ Copied' : 'Copy'}
+          {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
       <pre className="bg-surface-900 text-green-300 text-xs font-mono p-4 overflow-x-auto leading-relaxed whitespace-pre">
@@ -104,7 +104,7 @@ export default function Docs() {
             <nav className="space-y-5">
               {filteredSections.map(section => (
                 <div key={section.heading}>
-                  <h4 className="text-xs font-semibold text-surface-400 uppercase tracking-widest mb-2 px-1">
+                  <h4 className="text-[11px] font-semibold text-surface-500 uppercase tracking-[0.16em] mb-2 px-1">
                     {section.heading}
                   </h4>
                   <ul className="space-y-0.5">
@@ -142,22 +142,22 @@ export default function Docs() {
               </nav>
 
               {/* Badge */}
-              <span className="inline-block bg-primary-50 text-primary-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+              <span className="badge badge-blue mb-4">
                 Platform Guide · v2.4
               </span>
 
               {/* Article title */}
-              <h1 className="text-3xl font-bold text-surface-900 mb-3">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-surface-900 mb-3">
                 Getting Started with BoardLink
               </h1>
-              <p className="text-surface-500 text-base leading-relaxed mb-8 border-b border-surface-100 pb-8">
+              <p className="text-surface-600 text-[15px] leading-relaxed mb-8 border-b border-surface-100 pb-8">
                 This guide walks you through creating an account, reserving your first development board,
                 and opening a remote workspace — all within your browser. No local toolchain installation is required.
               </p>
 
               {/* Section 1 */}
               <section className="mb-10">
-                <h2 className="text-xl font-bold text-surface-900 mb-3">1. Reserve &amp; Connect a Board</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-surface-900 mb-3">1. Reserve &amp; Connect a Board</h2>
                 <p className="text-surface-600 text-sm leading-relaxed mb-3">
                   After creating your account, navigate to <strong>Explore Boards</strong> and pick a device that
                   matches your project requirements. Use the category filters to narrow by MCU family (ESP32, STM32,
@@ -173,7 +173,7 @@ export default function Docs() {
 
               {/* Section 2 */}
               <section className="mb-10">
-                <h2 className="text-xl font-bold text-surface-900 mb-3">2. Query Available Boards via REST API</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-surface-900 mb-3">2. Query Available Boards via REST API</h2>
                 <p className="text-surface-600 text-sm leading-relaxed mb-2">
                   You can query real-time board availability from your own tooling or CI pipeline using the BoardLink
                   REST API. All endpoints require a Bearer JWT token obtained from the{' '}
@@ -220,7 +220,7 @@ export default function Docs() {
 
               {/* Section 3 */}
               <section className="mb-6">
-                <h2 className="text-xl font-bold text-surface-900 mb-3">3. Troubleshooting Serial Output</h2>
+                <h2 className="text-2xl font-semibold tracking-tight text-surface-900 mb-3">3. Troubleshooting Serial Output</h2>
                 <p className="text-surface-600 text-sm leading-relaxed mb-3">
                   If the serial monitor in your workspace shows no output after flashing firmware, verify the following
                   before submitting a support ticket:

@@ -32,22 +32,23 @@ export default function Reservations() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between">
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }} className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-surface-900">My Reservations</h1>
-          <p className="text-sm text-surface-500 mt-0.5">Manage your hardware sessions and bookings.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-surface-900">My Reservations</h1>
+          <p className="text-sm text-surface-500 mt-1">Manage your hardware sessions and bookings.</p>
         </div>
         <Link to="/boards" className="btn-primary text-sm">+ New Reservation</Link>
       </motion.div>
 
       {/* Tabs */}
-      <div className="flex gap-1 p-1 bg-surface-100 rounded-xl w-fit">
+      <div className="flex gap-1 p-1 bg-surface-100 rounded-lg w-fit">
         {TABS.map(t => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
-              tab === t ? 'bg-white text-surface-900 shadow-sm' : 'text-surface-500 hover:text-surface-700'
+            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              tab === t ? 'bg-white text-surface-900 shadow-xs border border-surface-200' : 'text-surface-500 hover:text-surface-700'
             }`}
           >
             {t}
@@ -63,7 +64,8 @@ export default function Reservations() {
       </div>
 
       {/* Table */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="card p-0 overflow-hidden">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut', delay: 0.08 }} className="card p-0 overflow-hidden">
         <div className="grid grid-cols-7 table-header">
           <span className="col-span-1">ID</span>
           <span className="col-span-2">Board</span>

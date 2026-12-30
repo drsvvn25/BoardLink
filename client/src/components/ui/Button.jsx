@@ -6,13 +6,13 @@ const cls = {
   ghost:     'btn-ghost',
   danger:    'btn-danger',
   navy:      'btn-navy',
-  secondary: 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-surface-100 text-surface-700 font-semibold text-sm hover:bg-surface-200 focus:outline-none focus:ring-2 focus:ring-surface-300 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed',
+  secondary: 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-surface-300 bg-white text-surface-700 font-medium text-sm hover:bg-surface-100 focus:outline-none focus:ring-2 focus:ring-surface-300 focus:ring-offset-2 active:translate-y-px transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed',
 };
 
 const sizes = {
-  sm: 'px-3.5 py-2 text-xs rounded-lg',
+  sm: 'px-3 py-1.5 text-[13px] rounded-md',
   md: '',
-  lg: 'px-7 py-3.5 text-base',
+  lg: 'px-5 py-3 text-[15px]',
 };
 
 const Button = forwardRef(function Button(
