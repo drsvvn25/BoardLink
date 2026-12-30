@@ -3,87 +3,137 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply scroll-smooth;
-  }
+  html { @apply scroll-smooth; }
+
   body {
-    @apply bg-brand-light text-brand-dark font-sans antialiased;
+    @apply bg-surface-50 text-surface-900 font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
+
+  ::selection { background: #bfdbfe; color: #1e3a8a; }
+
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
 }
 
 @layer components {
-  /* Reusable button variants */
+
+  /* ─── Buttons ──────────────────────────────────────────── */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
            bg-primary-600 text-white font-semibold text-sm
-           hover:bg-primary-700 focus:outline-none focus:ring-2
-           focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200;
+           hover:bg-primary-700 shadow-blue
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+           active:scale-[0.98] transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
            border border-primary-600 text-primary-600 font-semibold text-sm
-           hover:bg-primary-50 focus:outline-none focus:ring-2
-           focus:ring-primary-500 focus:ring-offset-2 transition-all duration-200;
+           hover:bg-primary-50
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+           active:scale-[0.98] transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           text-surface-600 font-medium text-sm
+           hover:bg-surface-100 hover:text-surface-900
+           focus:outline-none focus:ring-2 focus:ring-surface-300
+           active:scale-[0.98] transition-all duration-200;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-red-600 text-white font-semibold text-sm
+           hover:bg-red-700
+           focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2
+           active:scale-[0.98] transition-all duration-200;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl
+           bg-navy-700 text-white font-semibold text-sm
+           hover:bg-navy-800 shadow-navy
+           focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2
+           active:scale-[0.98] transition-all duration-200;
   }
 
-  /* Card */
+  /* ─── Cards ────────────────────────────────────────────── */
   .card {
-    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6
-           transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+    @apply bg-white rounded-2xl border border-surface-200 p-6 shadow-card;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-md hover:-translate-y-0.5;
+  }
+  .card-navy {
+    @apply bg-navy-700 rounded-2xl border border-white/10 p-6 text-white;
   }
 
-  /* Glass effect */
-  .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  /* ─── Inputs ────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full border border-surface-200 rounded-xl px-4 py-2.5 text-sm
+           bg-white text-surface-900 placeholder:text-surface-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+           transition-all duration-200;
+  }
+  .input-field-error { @apply border-red-400 focus:ring-red-400 focus:border-red-400; }
+
+  /* ─── Status badges ─────────────────────────────────────── */
+  .badge          { @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full; }
+  .badge-green    { @apply badge bg-green-100 text-green-700; }
+  .badge-blue     { @apply badge bg-primary-100 text-primary-700; }
+  .badge-gray     { @apply badge bg-surface-100 text-surface-500; }
+  .badge-orange   { @apply badge bg-amber-100 text-amber-700; }
+  .badge-red      { @apply badge bg-red-100 text-red-700; }
+  .badge-cyan     { @apply badge bg-cyan-100 text-cyan-700; }
+
+  /* ─── Sidebar nav links ─────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           transition-all duration-150 cursor-pointer select-none w-full text-left;
+  }
+  .nav-item-active   { @apply bg-primary-600 text-white shadow-blue; }
+  .nav-item-inactive { @apply text-surface-300 hover:bg-white/10 hover:text-white; }
+  .nav-item-admin-active   { @apply bg-primary-600 text-white; }
+  .nav-item-admin-inactive { @apply text-surface-300 hover:bg-white/10 hover:text-white; }
+
+  /* ─── Table ─────────────────────────────────────────────── */
+  .table-header {
+    @apply text-xs font-semibold text-surface-500 uppercase tracking-wider px-4 py-3
+           bg-surface-50 border-b border-surface-200;
+  }
+  .table-cell {
+    @apply px-4 py-3.5 text-sm text-surface-700 border-b border-surface-100;
+  }
+
+  /* ─── Section wrapper ───────────────────────────────────── */
+  .container-page { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  /* ─── Skeleton ──────────────────────────────────────────── */
+  .skeleton {
+    @apply bg-gradient-to-r from-surface-200 via-surface-100 to-surface-200
+           rounded-lg animate-shimmer bg-[length:200%_100%];
   }
 }
 
-/* Custom animations */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+/* ─── Float animation ──────────────────────────────────── */
+@keyframes fadeIn    { from { opacity: 0; }                               to { opacity: 1; } }
+@keyframes slideUp   { from { opacity: 0; transform: translateY(20px); }  to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulse-glow{ 0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,.35); } 50% { box-shadow: 0 0 0 10px rgba(37,99,235,0); } }
+@keyframes shimmer   { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
-  50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
-}
-
-.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
-.animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
-.animate-slide-down { animation: slideDown 0.5s ease-out forwards; }
-.animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
-.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-fade-in    { animation: fadeIn 0.4s ease-out forwards; }
+.animate-slide-up   { animation: slideUp 0.45s ease-out forwards; }
+.animate-slide-down { animation: slideDown 0.35s ease-out forwards; }
+.animate-float      { animation: float 3.5s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-shimmer    { animation: shimmer 2s linear infinite; }
 
 .stagger-1 { animation-delay: 0.1s; }
 .stagger-2 { animation-delay: 0.2s; }
 .stagger-3 { animation-delay: 0.3s; }
 .stagger-4 { animation-delay: 0.4s; }
 .stagger-5 { animation-delay: 0.5s; }
-
-/* Scrollbar styling */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }

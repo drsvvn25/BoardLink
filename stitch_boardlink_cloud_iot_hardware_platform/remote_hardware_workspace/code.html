@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remote Hardware Workspace — ESP32-S3-DevKitC-1 | BoardLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#14213D',
+        'electric-blue': '#2563EB',
+        'cyan-accent': '#06B6D4',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#7F1D1D',
+        'light-primary': '#14213D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDF0FF',
+        'light-on-primary-container': '#0D1B36',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-accent': '#06B6D4',
+        'light-on-accent': '#001F26',
+        'light-accent-container': '#D8F6FF',
+        'light-on-accent-container': '#004E5C',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-secondary-text': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#1E1E1E',
+        'dark-primary-container': '#1E293B',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-accent': '#22D3EE',
+        'dark-on-accent': '#001F26',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#111827',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-secondary-text': '#94A3B8',
+        'dark-outline': '#1E293B',
+        'dark-outline-strong': '#334155',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-dark-background text-dark-on-background font-body flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top IDE Toolbar -->
+  <header class="bg-dark-surface border-b border-dark-outline px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <a href="../customer-dashboard/CustomerDashboard.html" aria-label="Back to Dashboard" class="w-8 h-8 rounded-sm bg-dark-surface-variant border border-dark-outline-strong text-dark-on-surface hover:text-dark-accent inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">esp32-mqtt-sensor</span>
+          <span class="font-mono text-mono-sm text-dark-accent bg-dark-surface-variant px-2 py-0.5 rounded-xs">ESP32-S3-DevKitC-1</span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary-text">Node US-West-04 · /dev/ttyUSB0 · 115200 baud</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <span id="conn-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+        <span>Connected</span>
+      </span>
+      <span class="font-mono text-mono-sm text-dark-on-surface bg-dark-surface-variant border border-dark-outline-strong px-2.5 py-1 rounded-xs tabular-nums">
+        01:18:42 left
+      </span>
+      <button type="button" id="toggle-conn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-dark-surface-variant border border-dark-outline-strong text-dark-on-surface hover:border-dark-accent font-label text-label-sm cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">power_settings_new</span>
+        <span>Stop Connection</span>
+      </button>
+      <a href="../my-reservations/MyReservations.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-danger text-on-danger hover:opacity-90 font-label text-label-sm">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock_open</span>
+        <span>Release Board</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 3-Pane IDE Grid -->
+  <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Panel: Board Info & GPIO Pin Configuration -->
+    <aside class="lg:col-span-3 bg-dark-surface border-b lg:border-b-0 lg:border-r border-dark-outline p-4 flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary-text uppercase">Target Hardware</span>
+        <div class="rounded-sm overflow-hidden border border-dark-outline bg-light-surface aspect-[4/3]">
+          <img src="images/image_1.png" alt="ESP32-S3-DevKitC-1" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">GPIO Pin Status</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-accent">3.3V Logic</span>
+        </div>
+        <div class="divide-y divide-dark-outline border border-dark-outline rounded-sm bg-dark-background">
+          <div class="px-3 py-2 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-dark-on-surface">GPIO 2 (LED)</span>
+            <span class="font-mono text-mono-sm text-dark-accent">HIGH · OUTPUT</span>
+          </div>
+          <div class="px-3 py-2 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-dark-on-surface">GPIO 4 (PWM)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">1000 Hz · 50%</span>
+          </div>
+          <div class="px-3 py-2 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-dark-on-surface">GPIO 15 (ADC1)</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">1.84 V</span>
+          </div>
+          <div class="px-3 py-2 flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-dark-on-surface">GPIO 21 / 22</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">I2C (0x76)</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Panel: Serial Monitor & Terminal -->
+    <main class="lg:col-span-6 flex flex-col bg-dark-background border-b lg:border-b-0 lg:border-r border-dark-outline">
+      <div class="bg-dark-surface border-b border-dark-outline px-4 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <span class="font-label text-label-md text-dark-accent border-b-2 border-dark-accent py-1">Serial Monitor</span>
+          <span class="font-label text-label-md text-dark-secondary-text py-1">Remote Shell</span>
+        </div>
+        <select aria-label="Baud rate" class="py-1 px-2.5 rounded-xs bg-dark-surface-variant border border-dark-outline-strong font-mono text-mono-sm text-dark-on-surface">
+          <option>115200 baud</option>
+          <option>921600 baud</option>
+          <option>9600 baud</option>
+        </select>
+      </div>
+
+      <div id="serial-output" class="flex-1 p-4 font-mono text-mono-sm text-dark-on-surface leading-relaxed overflow-y-auto min-h-[360px]">
+<pre><code>[15:01:02.114] ESP-ROM:esp32s3-20210327
+[15:01:02.248] rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+[15:01:02.390] esp_idf: v5.2.1 · Dual-Core 240MHz · 8MB Octal PSRAM
+[15:01:02.612] wifi: station connected to lab-iot-vlan (RSSI -39 dBm)
+[15:01:03.004] i2c: detected BME280 sensor at address 0x76
+[15:01:04.005] telemetry: temp=23.4C humidity=47.8% pressure=1013.2hPa
+[15:01:05.005] mqtt: published payload (64 bytes) to broker.boardlink.internal</code></pre>
+      </div>
+
+      <form class="p-3 bg-dark-surface border-t border-dark-outline flex items-center gap-2" onsubmit="event.preventDefault(); const inp=document.getElementById(&#39;serial-cmd&#39;); if(inp.value){ document.getElementById(&#39;serial-output&#39;).insertAdjacentHTML(&#39;beforeend&#39;, &#39;&lt;div class=&#34;text-dark-accent mt-1&#34;&gt;&gt; &#39; + inp.value + &#39;&lt;/div&gt;&#39;); inp.value=&#39;&#39;; }">
+        <span class="font-mono text-mono-md text-dark-accent">&gt;</span>
+        <input id="serial-cmd" type="text" placeholder="Send serial command (e.g. status, reset_wifi, read_adc)..." class="flex-1 bg-dark-background border border-dark-outline-strong rounded-xs px-3 py-1.5 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-secondary-text focus:border-dark-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent">
+        <button type="submit" class="px-3.5 py-1.5 rounded-xs bg-light-secondary text-light-on-secondary hover:bg-dark-primary font-label text-label-sm cursor-pointer">Send</button>
+      </form>
+    </main>
+
+    <!-- Right Panel: Hardware Controls & Connection Details -->
+    <aside class="lg:col-span-3 bg-dark-surface p-4 flex flex-col gap-5">
+      <div class="flex flex-col gap-2.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary-text uppercase">Hardware Controls</span>
+        <button type="button" onclick="document.getElementById(&#39;serial-output&#39;).insertAdjacentHTML(&#39;beforeend&#39;, &#39;&lt;div class=&#34;text-warning mt-1&#34;&gt;[SYS] Hardware EN/RST pulse triggered...&lt;/div&gt;&#39;);" class="w-full py-2.5 px-3 rounded-sm bg-dark-surface-variant border border-dark-outline-strong text-dark-on-surface hover:border-dark-accent font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+          <span>Reset Board (EN)</span>
+        </button>
+        <label class="w-full py-2.5 px-3 rounded-sm bg-light-secondary text-light-on-secondary hover:bg-dark-primary font-label text-label-md inline-flex items-center justify-center gap-2 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span>Upload Firmware (.bin)</span>
+          <input type="file" accept=".bin,.elf" class="hidden">
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-4 border-t border-dark-outline">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary-text uppercase">Connection Telemetry</span>
+        <dl class="flex flex-col gap-2 text-body-sm">
+          <div class="flex justify-between">
+            <dt class="text-dark-secondary-text">WebSocket RTT</dt>
+            <dd class="font-mono text-mono-sm text-dark-accent tabular-nums">18 ms</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-dark-secondary-text">USB Power Rail</dt>
+            <dd class="font-mono text-mono-sm text-dark-on-surface tabular-nums">5.02 V · 142 mA</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-dark-secondary-text">Debugger Bridge</dt>
+            <dd class="font-mono text-mono-sm text-dark-on-surface">USB-JTAG Active</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Logs & Events Strip -->
+  <footer class="bg-dark-surface border-t border-dark-outline px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <span class="font-label text-label-sm text-dark-on-surface">System Events:</span>
+      <span class="font-mono text-mono-sm text-dark-secondary-text">[15:01:02] Tunnel established over WSS · Hardware lock #BL-ESP32-14 active</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button type="button" onclick="document.getElementById(&#39;serial-output&#39;).innerHTML=&#39;&#39;;" class="px-2.5 py-1 rounded-xs bg-dark-surface-variant border border-dark-outline-strong text-dark-on-surface font-label text-label-sm cursor-pointer">Clear Logs</button>
+      <button type="button" class="px-2.5 py-1 rounded-xs bg-dark-surface-variant border border-dark-outline-strong text-dark-on-surface font-label text-label-sm cursor-pointer">Download Logs</button>
+    </div>
+  </footer>
+
+
+
+</body></html>

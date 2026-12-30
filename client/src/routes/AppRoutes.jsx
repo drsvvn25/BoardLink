@@ -1,66 +1,76 @@
 import { Routes, Route } from 'react-router-dom';
-import PublicLayout from '../components/layout/PublicLayout';
+import PublicLayout    from '../components/layout/PublicLayout';
 import DashboardLayout from '../components/layout/DashboardLayout';
-import AdminLayout from '../components/layout/AdminLayout';
-import ProtectedRoute from '../components/layout/ProtectedRoute';
+import AdminLayout     from '../components/layout/AdminLayout';
 
 // Public pages
-import Home from '../pages/public/Home';
-import Boards from '../pages/public/Boards';
-import Docs from '../pages/public/Docs';
-import Login from '../pages/public/Login';
-import Register from '../pages/public/Register';
-import NotFound from '../pages/NotFound';
+import Home        from '../pages/public/Home';
+import Boards      from '../pages/public/Boards';
+import BoardDetail from '../pages/public/BoardDetail';
+import HowItWorks  from '../pages/public/HowItWorks';
+import Docs        from '../pages/public/Docs';
+import Pricing     from '../pages/public/Pricing';
+import Login       from '../pages/public/Login';
+import Register    from '../pages/public/Register';
+import ForgotPwd   from '../pages/public/ForgotPassword';
+import NotFound    from '../pages/NotFound';
 
-// Customer dashboard pages
+// Customer dashboard
 import DashboardHome from '../pages/dashboard/DashboardHome';
-import Reservations from '../pages/dashboard/Reservations';
-import Workspace from '../pages/dashboard/Workspace';
+import Reservations  from '../pages/dashboard/Reservations';
+import Workspaces    from '../pages/dashboard/Workspaces';
+import Workspace     from '../pages/dashboard/Workspace';
+import ApiKeys       from '../pages/dashboard/ApiKeys';
+import DashSettings  from '../pages/dashboard/Settings';
 
-// Admin pages
-import AdminHome from '../pages/admin/AdminHome';
-import AdminBoards from '../pages/admin/AdminBoards';
-import AdminUsers from '../pages/admin/AdminUsers';
+// Admin panel
+import AdminHome         from '../pages/admin/AdminHome';
+import AdminBoards       from '../pages/admin/AdminBoards';
+import AdminReservations from '../pages/admin/AdminReservations';
+import AdminCustomers    from '../pages/admin/AdminCustomers';
+import AdminUsers        from '../pages/admin/AdminUsers';
+import AdminHardware     from '../pages/admin/AdminHardware';
+import AdminAudit        from '../pages/admin/AdminAudit';
+import AdminDocsMgmt     from '../pages/admin/AdminDocsMgmt';
 
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* ── Public Website ── */}
+      {/* ── Public ── */}
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/boards" element={<Boards />} />
-        <Route path="/docs" element={<Docs />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/"             element={<Home />} />
+        <Route path="/boards"       element={<Boards />} />
+        <Route path="/boards/:id"   element={<BoardDetail />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/docs"         element={<Docs />} />
+        <Route path="/pricing"      element={<Pricing />} />
+        <Route path="/login"        element={<Login />} />
+        <Route path="/register"     element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPwd />} />
       </Route>
 
-      {/* ── Customer Dashboard (protected) ── */}
-      <Route
-        element={
-          <ProtectedRoute>
-            <DashboardLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route path="/dashboard" element={<DashboardHome />} />
-        <Route path="/dashboard/reservations" element={<Reservations />} />
-        <Route path="/dashboard/workspace" element={<Workspace />} />
+      {/* ── Customer Dashboard ── */}
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index                     element={<DashboardHome />} />
+        <Route path="reservations"       element={<Reservations />} />
+        <Route path="workspaces"         element={<Workspaces />} />
+        <Route path="workspaces/:id"     element={<Workspace />} />
+        <Route path="api-keys"           element={<ApiKeys />} />
+        <Route path="settings"           element={<DashSettings />} />
       </Route>
 
-      {/* ── Admin Panel (protected, admin only) ── */}
-      <Route
-        element={
-          <ProtectedRoute role={['admin']}>
-            <AdminLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route path="/admin" element={<AdminHome />} />
-        <Route path="/admin/boards" element={<AdminBoards />} />
-        <Route path="/admin/users" element={<AdminUsers />} />
+      {/* ── Admin Panel ── */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index                   element={<AdminHome />} />
+        <Route path="boards"           element={<AdminBoards />} />
+        <Route path="reservations"     element={<AdminReservations />} />
+        <Route path="customers"        element={<AdminCustomers />} />
+        <Route path="users"            element={<AdminUsers />} />
+        <Route path="hardware"         element={<AdminHardware />} />
+        <Route path="audit"            element={<AdminAudit />} />
+        <Route path="docs-mgmt"        element={<AdminDocsMgmt />} />
       </Route>
 
-      {/* ── 404 ── */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

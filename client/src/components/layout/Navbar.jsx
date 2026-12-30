@@ -2,169 +2,139 @@ import { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import { MenuIcon, XIcon, LogOutIcon } from '../ui/Icons';
 
 const links = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/boards', label: 'Boards' },
-  { to: '/docs', label: 'Docs' },
+  { to: '/',             label: 'Home',          end: true },
+  { to: '/boards',       label: 'Explore Boards'           },
+  { to: '/how-it-works', label: 'How It Works'             },
+  { to: '/docs',         label: 'Documentation'            },
+  { to: '/pricing',      label: 'Pricing'                  },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled,  setScrolled]  = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const fn = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
   }, []);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-  };
+  const handleLogout = () => { logout(); navigate('/'); setMenuOpen(false); };
 
   return (
     <motion.header
-      initial={{ y: -80 }}
+      initial={{ y: -64 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/90 backdrop-blur-md shadow-lg border-b border-gray-200/50' : 'bg-white border-b border-gray-200'
+        scrolled
+          ? 'bg-white/95 backdrop-blur-sm shadow-sm border-b border-surface-200'
+          : 'bg-white border-b border-surface-200'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"
-            >
-              <span className="text-white font-bold text-sm">BL</span>
-            </motion.div>
-            <span className="font-bold text-gray-900 text-lg tracking-tight group-hover:text-primary-600 transition-colors">
-              BoardLink
-            </span>
-          </Link>
+      <div className="container-page flex items-center h-16 gap-8">
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            {links.map(({ to, label, end }, i) => (
-              <motion.div
-                key={to}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + i * 0.05 }}
-              >
-                <NavLink
-                  to={to}
-                  end={end}
-                  className={({ isActive }) =>
-                    `px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? 'bg-primary-50 text-primary-700'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-                    }`
-                  }
-                >
-                  {label}
-                </NavLink>
-              </motion.div>
-            ))}
-          </nav>
-
-          {/* CTA buttons / user menu */}
-          <div className="hidden md:flex items-center gap-3">
-            {!user ? (
-              <>
-                <Link to="/login" className="btn-outline text-sm py-2 px-4">
-                  Log in
-                </Link>
-                <Link to="/register" className="btn-primary text-sm py-2 px-4">
-                  Get started
-                </Link>
-              </>
-            ) : (
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white text-sm font-bold">
-                    {user.name.charAt(0).toUpperCase()}
-                  </div>
-                  <span className="text-sm text-gray-700 font-medium">{user.name}</span>
-                </div>
-                <button
-                  onClick={handleLogout}
-                  className="text-sm text-gray-500 hover:text-red-600 transition-colors"
-                >
-                  Log out
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {menuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+          <div className="w-8 h-8 rounded-lg bg-navy-700 flex items-center justify-center shrink-0">
+            <svg className="w-4 h-4 text-cyan-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4 6h4v4H4zm0 8h4v4H4zm8-8h4v4h-4zm0 8h4v4h-4zM8 4v2H6V4zm0 14v2H6v-2zm8-14v2h-2V4zm0 14v2h-2v-2zM4 10h2v4H4zm14 0h2v4h-2zM10 4h4v2h-4zm0 14h4v2h-4z"/>
             </svg>
-          </button>
+          </div>
+          <div className="leading-none">
+            <div className="font-bold text-surface-900 text-[15px] tracking-tight group-hover:text-primary-600 transition-colors">BoardLink</div>
+            <div className="text-[9px] text-surface-400 font-medium -mt-0.5">My Chip Server</div>
+          </div>
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-0.5 flex-1">
+          {links.map(({ to, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `px-3.5 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'text-primary-600 font-semibold'
+                    : 'text-surface-600 hover:text-surface-900 hover:bg-surface-50'
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Right side */}
+        <div className="hidden lg:flex items-center gap-2.5 ml-auto shrink-0">
+          {!user ? (
+            <>
+              <Link to="/login"    className="btn-ghost text-sm py-2 px-4">Login</Link>
+              <Link to="/register" className="btn-primary text-sm py-2 px-4">Get Started</Link>
+            </>
+          ) : (
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 bg-surface-100 rounded-xl px-3 py-1.5">
+                <div className="w-6 h-6 rounded-lg bg-navy-700 flex items-center justify-center text-white text-xs font-bold">
+                  {user.name.charAt(0).toUpperCase()}
+                </div>
+                <span className="text-sm font-medium text-surface-700 max-w-[120px] truncate">{user.name}</span>
+              </div>
+              <button onClick={handleLogout} className="btn-ghost text-sm py-2 px-3 text-surface-500 hover:text-red-600">
+                <LogOutIcon className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* Mobile hamburger */}
+        <button
+          className="lg:hidden ml-auto p-2 rounded-lg text-surface-600 hover:bg-surface-100"
+          onClick={() => setMenuOpen(o => !o)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <XIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
+        </button>
       </div>
 
-      {/* Mobile menu with animation */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-white border-t border-gray-200 px-4 py-3 space-y-1 overflow-hidden"
+            key="mob"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22 }}
+            className="lg:hidden overflow-hidden border-t border-surface-200 bg-white"
           >
-            {links.map(({ to, label, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `block px-3 py-2 rounded-lg text-sm font-medium ${
-                    isActive ? 'bg-primary-50 text-primary-700' : 'text-gray-700 hover:bg-gray-50'
-                  }`
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
-            <div className="pt-2 flex flex-col gap-2">
-              {!user ? (
-                <>
-                  <Link to="/login" onClick={() => setMenuOpen(false)} className="btn-outline w-full text-center">
-                    Log in
-                  </Link>
-                  <Link to="/register" onClick={() => setMenuOpen(false)} className="btn-primary w-full text-center">
-                    Get started
-                  </Link>
-                </>
-              ) : (
-                <button
-                  onClick={handleLogout}
-                  className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-red-600"
-                >
-                  Log out
-                </button>
-              )}
+            <div className="container-page py-4 space-y-1">
+              {links.map(({ to, label, end }) => (
+                <NavLink key={to} to={to} end={end} onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-3 py-2.5 rounded-lg text-sm font-medium ${
+                      isActive ? 'bg-primary-50 text-primary-700' : 'text-surface-700 hover:bg-surface-50'
+                    }`
+                  }
+                >{label}</NavLink>
+              ))}
+              <div className="pt-3 flex flex-col gap-2">
+                {!user ? (
+                  <>
+                    <Link to="/login"    onClick={() => setMenuOpen(false)} className="btn-ghost w-full justify-center">Login</Link>
+                    <Link to="/register" onClick={() => setMenuOpen(false)} className="btn-primary w-full justify-center">Get Started</Link>
+                  </>
+                ) : (
+                  <button onClick={handleLogout} className="btn-ghost w-full justify-center text-red-600 hover:bg-red-50">Log out</button>
+                )}
+              </div>
             </div>
           </motion.div>
         )}
